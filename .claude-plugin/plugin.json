@@ -1,0 +1,5 @@
+{
+  "name": "remember",
+  "description": "A plain Markdown learnings base for Claude Code, loaded at session start and searched on demand.",
+  "version": "0.1.0"
+}

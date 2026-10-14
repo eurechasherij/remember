@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+set -e
+
+src="$0"
+[ -L "$src" ] && src="$(readlink "$src")"
+repo="$(cd "$(dirname "$src")/.." && pwd)"
+hooks="$repo/hooks"
+
+usage() {
+  cat >&2 <<'USAGE'
+usage: remember search <terms...>             ranked AND search over the notes
+       remember sections [-p project]         list index sections with note counts
+       remember section <name> [-p project]   print one section's bullets
+       remember links <note>                  a note's links in and out
+       remember check                         lint the base
+       remember graph                         rebuild graph.json
+       remember new <shared|project> <slug>   create a note from the template
+USAGE
+  exit 2
+}
+
+cmd="${1:-}"
+[ -n "$cmd" ] && shift
+case "$cmd" in
+  search) exec bash "$hooks/notes-search.sh" "$@" ;;
+  sections) exec bash "$hooks/notes-search.sh" --sections "$@" ;;
+  section) exec bash "$hooks/notes-search.sh" --section "$@" ;;
+  links) exec bash "$hooks/notes-search.sh" --links "$@" ;;
+  check) exec python3 "$hooks/notes-graph.py" --check ;;
+  graph) exec python3 "$hooks/notes-graph.py" ;;
+  new) ;;
+  *) usage ;;
+esac
+
+folder="${1:-}" slug="${2:-}"
+slug="${slug%.md}"
+case "$folder/$slug" in
+  /*|*/|*/*/*|*..*) usage ;;
+esac
+
+env_root="${REMEMBER_ROOT-}"
+REMEMBER_ROOT="$HOME/Notes"
+[ -f "$HOME/.config/remember/config" ] && . "$HOME/.config/remember/config"
+[ -n "$env_root" ] && REMEMBER_ROOT="$env_root"
+
+dir="$REMEMBER_ROOT/Projects/$folder"
+note="$dir/$slug.md"
+if [ -e "$note" ]; then
+  echo "remember: $note already exists. Add to it instead." >&2
+  exit 1
+fi
+mkdir -p "$dir"
+[ -f "$dir/INDEX.md" ] || cp "$repo/templates/INDEX.md" "$dir/INDEX.md"
+title="$(printf '%s' "$slug" | tr '-' ' ')"
+sed -e "s|{{title}}|$title|" -e "s|{{date}}|$(date +%F)|" "$repo/templates/note.md" > "$note"
+
+echo "Created $note"
+echo "Add this bullet under the right ## section of $dir/INDEX.md:"
+echo "- [$slug.md]($slug.md) — <hook, 80 characters or fewer>"
