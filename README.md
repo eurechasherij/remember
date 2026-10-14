@@ -6,7 +6,7 @@ short map of what earlier sessions learned, and reads the rest on demand.
 - **Plain files.** Notes are Markdown in a folder you own. No database, no
   embeddings, no server. Python 3 standard library and bash only.
 - **Small at session start.** The SessionStart hook prints index section
-  names, the project's "Consult first" triggers and a short how-to, about 800
+  names, the project's "Consult first" triggers and a short how-to, about 1,500
   tokens. Notes are read only when a search or a section points at them.
 - **Ranked search.** `remember search` uses AND over note files, ranks the
   hits, and falls back to OR when nothing has every term.

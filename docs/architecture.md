@@ -24,7 +24,7 @@ main repo's name, so notes and work logs group by project, not by worktree.
 ## What loads at session start
 
 `hooks/notes-load.sh` runs as the SessionStart hook. Its output becomes part
-of the model's context, so it stays small: about 800 tokens. It prints:
+of the model's context, so it stays small: about 1,500 tokens for a mature project, less for a new one. It prints:
 
 1. The base path and the detected project name.
 2. The lint result, as one line, only when there are findings.
