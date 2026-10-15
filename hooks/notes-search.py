@@ -74,7 +74,8 @@ def usage(msg=None):
         "  -n N              max results (default 15)\n"
         "  --project NAME    search only shared/ + NAME/\n"
         "  --sections        list the sections of an index with note counts\n"
-        "  --section <name>  print the bullets of matching section(s)\n"
+        "  --section <name>  print one section's bullets: the exact name if one matches,\n"
+        "                    else every section whose name contains it\n"
         "  -p NAME           which index --section(s) reads (default: shared)\n"
         "  --links <note>    a note's summary, what it links to and what links to it\n"
         "                    (<note> = base-relative id or bare basename)",
@@ -130,7 +131,8 @@ def cmd_section(folder, query):
         print(f"(no index at {path})")
         return 0
     q = query.lower()
-    hits = [s for s in sections if q in s[0].lower()]
+    exact = [s for s in sections if s[0].lower() == q]
+    hits = exact or [s for s in sections if q in s[0].lower()]
     if not hits:
         print(f"No section matching '{query}' in {folder}/INDEX.md. Sections:")
         for name, bullets in sections:

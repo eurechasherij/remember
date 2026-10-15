@@ -55,7 +55,9 @@ When a task is done, maintain the base before you add to it:
    ```
 
    Then add the bullet it prints to that folder's `INDEX.md`, under the right
-   `##` section. The hook after the dash is 80 characters or fewer.
+   `##` section. In `shared/` a section is one tool, framework or service;
+   add a new `##` heading named after it when none exists. The hook after the
+   dash is 80 characters or fewer.
 3. If an agent must read the note before a step, add a trigger bullet under
    `## Consult first` in the project index:
    `- [note.md](note.md) — before <step>: <what it saves you>`.

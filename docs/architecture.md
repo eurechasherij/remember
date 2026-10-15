@@ -48,6 +48,7 @@ Everything else. The agent reaches a note in one of three ways:
   then headings, then body hits. It never reads `INDEX.md`, `README.md` or
   `WorkLogs/`, so every hit is a real note.
 - `remember section <name> [-p project]`: the bullets of one index section.
+  An exact name wins; otherwise every section whose name contains it prints.
 - `remember links <note>`: a note's summary and its links in both directions.
 
 There are no embeddings, no vector store and no retrieval step that runs on
@@ -83,7 +84,8 @@ Three structures point at notes:
 - index bullets that point at a missing file,
 - the same note bulleted twice in one index,
 - bullets that do not have the `- [file.md](file.md) — hook` shape,
-- hooks longer than 80 characters.
+- hooks longer than 80 characters,
+- `Shared sections:` names that match no shared heading.
 
 It exits 1 when it finds anything. The session-start hook shows the count.
 

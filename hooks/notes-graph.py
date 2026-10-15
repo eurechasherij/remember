@@ -224,6 +224,25 @@ def check(graph, indexes, bullets):
                 shape.append(f"{idx}:{n}: {line[:100]}")
             elif len(m.group(1).strip()) > HOOK_CAP:
                 long_hooks.append(f"{idx}:{n}:{len(m.group(1).strip())}")
+    shared_headings = []
+    shared_index = os.path.join(BASE, "shared", "INDEX.md")
+    if os.path.exists(shared_index):
+        with open(shared_index, encoding="utf-8", errors="replace") as fh:
+            shared_headings = [l[3:].strip().lower() for l in fh if l.startswith("## ")]
+    unknown_shared = []
+    for idx in indexes:
+        path = idx if os.path.isabs(idx) else os.path.join(BASE, idx)
+        if os.path.basename(os.path.dirname(path)) == "shared" or not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                if line.startswith("## "):
+                    break
+                if line.startswith("Shared sections:"):
+                    for name in line[len("Shared sections:"):].split(";"):
+                        name = name.strip()
+                        if name and not any(name.lower() in h for h in shared_headings):
+                            unknown_shared.append(f"{idx}: {name}")
     groups = [
         ("broken", "Broken links", [f"{b['from']}: {b['link']}" for b in graph["broken"]]),
         ("unindexed", "Notes with no index bullet", graph["unindexed"]),
@@ -232,6 +251,7 @@ def check(graph, indexes, bullets):
         ("duplicate", "Same target bulleted twice in one index", dupes),
         ("shape", "Bullets not shaped '- [x](y.md) — hook'", shape),
         ("long-hook", f"Hooks longer than {HOOK_CAP} chars (file:line:length)", long_hooks),
+        ("shared-sections", "'Shared sections:' names with no shared heading", unknown_shared),
     ]
 
     total = 0

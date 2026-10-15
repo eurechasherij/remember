@@ -10,7 +10,7 @@ usage() {
   cat >&2 <<'USAGE'
 usage: remember search <terms...>             ranked AND search over the notes
        remember sections [-p project]         list index sections with note counts
-       remember section <name> [-p project]   print one section's bullets
+       remember section <name> [-p project]   one section's bullets (exact name, else contains)
        remember links <note>                  a note's links in and out
        remember check                         lint the base
        remember graph                         rebuild graph.json
@@ -56,4 +56,5 @@ sed -e "s|{{title}}|$title|" -e "s|{{date}}|$(date +%F)|" "$repo/templates/note.
 
 echo "Created $note"
 echo "Add this bullet under the right ## section of $dir/INDEX.md:"
+[ "$folder" = shared ] && echo "(in shared/ a section is one tool, framework or service; add a ## heading named after it if none exists)"
 echo "- [$slug.md]($slug.md) — <hook, 80 characters or fewer>"
