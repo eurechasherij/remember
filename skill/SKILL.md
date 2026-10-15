@@ -8,8 +8,10 @@ description: Use the learnings base (a folder of Markdown notes shared across al
 The learnings base is a folder of plain Markdown notes at `$REMEMBER_ROOT/Projects`
 (the path is in `~/.config/remember/config`). It holds what earlier sessions
 learned. The session-start hook already printed the section names of the
-shared index and of this project's index, plus this project's
-`## Consult first` bullets.
+shared index (one section per tool, framework or service) and of this
+project's index, the shared sections this project names on its
+`Shared sections:` line in full, plus this project's `## Consult first`
+bullets.
 
 ## 1. Search before you debug
 

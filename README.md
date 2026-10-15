@@ -6,8 +6,8 @@ short map of what earlier sessions learned, and reads the rest on demand.
 - **Plain files.** Notes are Markdown in a folder you own. No database, no
   embeddings, no server. Python 3 standard library and bash only.
 - **Small at session start.** The SessionStart hook prints index section
-  names, the project's "Consult first" triggers and a short how-to, about 1,500
-  tokens. Notes are read only when a search or a section points at them.
+  names, the project's "Consult first" triggers and a short how-to, about 2,000
+  tokens, plus the shared sections the project asks for in full. Notes are read only when a search or a section points at them.
 - **Ranked search.** `remember search` uses AND over note files, ranks the
   hits, and falls back to OR when nothing has every term.
 - **Shared and per-project knowledge.** A `shared/` folder for truths about
@@ -69,8 +69,10 @@ $REMEMBER_ROOT/
 ```
 
 - At **session start**, `notes-load.sh` rebuilds `graph.json`, runs the lint,
-  and prints the section names of the shared index and the project index, the
-  project's `## Consult first` bullets, and a short how-to. The project is the
+  and prints the section names of the shared index (one section per tool,
+  framework or service) and the project index, the shared sections the project
+  names on its `Shared sections:` line in full, the project's `## Consult
+  first` bullets, and a short how-to. The project is the
   basename of the working directory.
 - **During the session**, the agent runs `remember search` before it debugs,
   and opens a Consult-first note before the step it names.

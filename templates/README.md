@@ -17,11 +17,17 @@ Markdown files, one note per topic.
 ## How each folder works
 
 Each folder has an `INDEX.md`: one bullet per note, grouped under `##` topic
-sections. The detail lives in the note files, which you read on demand.
+sections. The detail lives in the note files, which you read on demand. In
+`shared/`, a section is one tool, framework or service (`## Xero`,
+`## Lua & Luau`, `## LLM, RAG & speech`), never a mix of stacks, so a session
+can read only the contexts it uses.
 
 At session start the hook prints only the section names and note counts of
 the shared index and the project index, plus the project's `## Consult first`
-bullets. Read one section when you need it:
+bullets. A project index may carry a `Shared sections: A; B; C` line above
+its first heading; the hook then prints those shared sections in full, so a
+project gets its stacks' notes at session start. Read any other section when
+you need it:
 
 ```
 remember sections                  # shared index: section names and counts

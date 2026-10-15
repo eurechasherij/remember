@@ -33,6 +33,10 @@ printf -- '- [lando-pest.md](lando-pest.md) — run pest inside lando\n' >> "$ba
 has "$("$remember" new demo deploy-steps)" "- [deploy-steps.md](deploy-steps.md) — "
 printf '# Deploy steps\n\nRun the tests first, see [[lando-pest]].\n' > "$base/demo/deploy-steps.md"
 cat "$repo/templates/consult-first.md" >> "$base/demo/INDEX.md"
+python3 - "$base/demo/INDEX.md" <<'PY'
+import sys; p=sys.argv[1]; s=open(p).read()
+open(p,'w').write(s.replace('\n## ', '\nShared sections: General\n\n## ', 1))
+PY
 "$remember" new demo deploy-steps 2>/dev/null && fail "new overwrote an existing note"
 
 has "$("$remember" search lando pest)" "1. shared/lando-pest.md"
@@ -46,6 +50,8 @@ load="$(CLAUDE_PROJECT_DIR="$tmp/Work/demo" "$HOME/.claude/hooks/notes-load.sh")
 has "$load" "## Consult first"
 has "$load" "Work log for this session: $tmp/Notes/WorkLogs/demo/"
 has "$load" "- General (1 note)"
+has "$load" "## Shared sections this project uses"
+has "$load" "- [lando-pest.md](lando-pest.md) — run pest inside lando"
 load="$(CLAUDE_PROJECT_DIR="$tmp/elsewhere" REMEMBER_WORK_ROOT= "$HOME/.claude/hooks/notes-load.sh")"
 printf '%s' "$load" | grep -q "Work log" && fail "work log shown with an empty work root"
 

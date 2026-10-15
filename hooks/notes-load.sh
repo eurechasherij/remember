@@ -38,7 +38,7 @@ if [ -f "$NOTES/shared/INDEX.md" ]; then
 else
   echo "(no shared index yet)"
 fi
-echo "To see the notes in a section: \`$SEARCH --section \"<name>\"\` (case-insensitive substring; \`--sections\` relists them). Do NOT cat the shared index — it is ~65 KB."
+echo "Each section is one tool, framework or service. To see its notes: \`$SEARCH --section \"<name>\"\` (case-insensitive substring; \`--sections\` relists them). Do NOT cat the shared index — it is $(du -k "$NOTES/shared/INDEX.md" | cut -f1) KB."
 echo
 
 echo "## Project ($project) index — sections"
@@ -51,6 +51,17 @@ if [ -f "$NOTES/$project/INDEX.md" ]; then
     END { if (h) printf "- %s (%d notes)\n", h, n }
   ' "$NOTES/$project/INDEX.md"
   echo "To see the notes in a section: \`$SEARCH --section \"<name>\" -p $project\`. Do NOT cat the project index."
+  # A "Shared sections: A; B; C" line above the first heading names the shared
+  # sections this project uses; they are printed in full so the context is
+  # there before the first step. Use the full heading: the match is a substring.
+  shared_sections="$(sed -n '/^## /q; s/^Shared sections: *//p' "$NOTES/$project/INDEX.md")"
+  if [ -n "$shared_sections" ]; then
+    echo
+    echo "## Shared sections this project uses (in full; edit the 'Shared sections:' line in $NOTES/$project/INDEX.md)"
+    printf '%s\n' "$shared_sections" | tr ';' '\n' | sed 's/^ *//;s/ *$//' | while IFS= read -r name; do
+      [ -n "$name" ] && bash "$SEARCH" --section "$name" 2>/dev/null
+    done
+  fi
   if grep -q '^## Consult first' "$NOTES/$project/INDEX.md"; then
     echo
     echo "## Consult first (open the note BEFORE the step)"

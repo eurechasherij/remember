@@ -24,15 +24,18 @@ main repo's name, so notes and work logs group by project, not by worktree.
 ## What loads at session start
 
 `hooks/notes-load.sh` runs as the SessionStart hook. Its output becomes part
-of the model's context, so it stays small: about 1,500 tokens for a mature project, less for a new one. It prints:
+of the model's context, so it stays small: about 2,000 tokens for a mature project with 80 shared sections, less for a new one, plus the shared sections the project names (about 500 tokens per 20 notes). It prints:
 
 1. The base path and the detected project name.
 2. The lint result, as one line, only when there are findings.
-3. The section names of the shared index, with note counts.
+3. The section names of the shared index, with note counts. A shared
+   section is one tool, framework or service, never a mix of stacks.
 4. The section names of the project index, with note counts.
-5. The project's `## Consult first` bullets, in full.
-6. Where to record a learning, and (for work projects) today's work log path.
-7. How to search.
+5. The shared sections named on the project index's `Shared sections: A; B`
+   line, in full, when the line exists.
+6. The project's `## Consult first` bullets, in full.
+7. Where to record a learning, and (for work projects) today's work log path.
+8. How to search.
 
 It does not print any note, any full index, or `graph.json`.
 
@@ -56,7 +59,10 @@ Three structures point at notes:
 
 - **Index bullets.** Each folder has an `INDEX.md`: `##` sections, one bullet
   per note. The hook after the dash is 80 characters or fewer, so a section
-  reads fast.
+  reads fast. In `shared/` each section is one tool, framework or service.
+- **Shared sections.** An optional `Shared sections: A; B; C` line above the
+  first heading of a project index. The hook prints those shared sections in
+  full at session start. Use full headings: the match is a substring.
 - **Consult first.** An optional first section in a project index. Each
   bullet is a trigger, `before <step>: <what it saves you>`. These bullets
   are the only ones printed in full at session start, because they must be
